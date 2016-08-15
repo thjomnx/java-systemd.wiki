@@ -1,5 +1,3 @@
-# Welcome to the java-systemd wiki!
+# java-systemd
 
-What an ugly headline ... TODO!
-
-mnx
+This Java library provides access to [systemd](https://www.freedesktop.org/wiki/Software/systemd/) via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/).
