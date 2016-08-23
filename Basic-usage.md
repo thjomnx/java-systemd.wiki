@@ -16,8 +16,8 @@ try {
 
     String arch = manager.getArchitecture();
 }
-catch (final Exception e) {
-    // ...
+catch (final DBusException e) {
+    e.printStackTrace();
 }
 finally {
     systemd.disconnect();
@@ -42,8 +42,8 @@ try {
 
     long pid = avahi.getMainPID();
 }
-catch (final Exception e) {
-    // ...
+catch (final DBusException e) {
+    e.printStackTrace();
 }
 finally {
     systemd.disconnect();
