@@ -1,5 +1,3 @@
-# Code examples
-
 ### Example 1: Platform architecture
 
 ```java
