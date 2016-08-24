@@ -1,4 +1,4 @@
-# Basic usage
+# Code examples
 
 ### Example 1: Platform architecture
 
