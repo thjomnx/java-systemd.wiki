@@ -1,4 +1,8 @@
-This Java library provides access to [systemd](https://www.freedesktop.org/wiki/Software/systemd/) via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/).
+This Java library provides access to [systemd](https://www.freedesktop.org/wiki/Software/systemd/) via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/). It features:
+
+* Simultaneous connectivity to the system and the user instance of the Java process owner.
+* Access to the instance-wide 'Manager' interface, including
+** foo
 
 ## Requirements
 
