@@ -10,7 +10,7 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
  * Mount
  * Service
  * Target
- * etc.
+ * ...
 * Utility methods (timestamp conversion, path escaping, etc.)
 
 ## Requirements
