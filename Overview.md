@@ -2,7 +2,7 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
 
 * Simultaneous connectivity to the system and the user instance of the Java process owner.
 * Access to the instance-wide 'Manager' interface, including
-** foo
+ * foo
 
 ## Requirements
 
