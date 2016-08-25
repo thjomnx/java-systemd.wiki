@@ -5,7 +5,12 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
  * Method calls (StartUnit, StopUnit, RestartUnit, etc.)
  * Property access (Environment, SystemState, KernelTimestamp, etc.)
  * Convenience methods for instantiation of unit wrappers
-* Access to methods and properties of the 'Unit' interface and all derived interfaces
+* Access to methods and properties of the 'Unit' interface and all derived interfaces, like
+ * Device
+ * Mount
+ * Service
+ * Target
+ * etc.
 * Utility methods (timestamp conversion, path escaping, etc.)
 
 ## Requirements
