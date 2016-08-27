@@ -4,9 +4,9 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
 
 * Simultaneous connectivity to the system and the user instance of the Java process owner
 * Access to the particular instance-wide 'Manager' interface, including
- * Method calls (StartUnit, StopUnit, RestartUnit, etc.)
+ * Method calls (ListUnits, StartUnit, StopUnit, RestartUnit, etc.)
  * Property access (Environment, SystemState, KernelTimestamp, etc.)
- * Convenience methods for instantiation of unit wrappers
+ * Convenience methods for instantiation of unit wrappers (see next bullet)
 * Access to methods and properties of the 'Unit' interface and all derived interfaces, like
  * Device
  * Mount
