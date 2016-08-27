@@ -2,4 +2,15 @@ When using this library all communication between your application and the syste
 
 The following code establishes a connection to the system daemon.
 
-...
+```java
+import de.thjom.java.systemd.Systemd;
+
+Systemd systemd = new Systemd();
+
+try {
+    systemd.connect();
+}
+catch (DBusException e) {
+    // ...
+}
+```
