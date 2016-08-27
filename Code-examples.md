@@ -2,7 +2,6 @@
 
 ```java
 import de.thjom.java.systemd.Manager;
-import de.thjom.java.systemd.Service;
 import de.thjom.java.systemd.Systemd;
 
 try (Systemd systemd = Systemd.createAndConnect()) {
@@ -19,7 +18,6 @@ catch (final DBusException e) {
 ### Example 2: PID of running unit (here 'service')
 
 ```java
-import de.thjom.java.systemd.Manager;
 import de.thjom.java.systemd.Service;
 import de.thjom.java.systemd.Systemd;
 
