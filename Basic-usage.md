@@ -90,3 +90,7 @@ catch (DBusException e) {
     // ...
 }
 ```
+
+## The manager interface
+
+Once a connection has been established the particular service manager instance can be loaded by accessing the bus. The following 
