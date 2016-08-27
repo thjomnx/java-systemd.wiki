@@ -1,8 +1,8 @@
 ## Bus connectivity
 
-When using this library all communication between your application and the systemd daemon is done via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/). Thus at first a connection to either the system or the user (session) daemon is required. Both can be achieved via the 'Systemd' class.
+When using this library all communication between your application and the systemd service manager is done via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/). Thus at first a connection via either the system or the user (session) bus is required. Both can be achieved via the 'Systemd' class.
 
-The following code establishes a connection to the system daemon and disconnects at the end. An exception of type 'DBusException' is thrown in case the connection can't be established.
+The following code establishes a connection via the system bus and disconnects at the end. An exception of type 'DBusException' is thrown in case the connection can't be established.
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -39,7 +39,7 @@ catch (DBusException e) {
 systemd.disconnect();
 ```
 
-Likewise it is possible to establish a connection to the user (session) daemon:
+Likewise it is possible to establish a connection via the user (session) bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -62,7 +62,7 @@ systemd.disconnect();
 
 The 'Systemd' class implements the 'AutoClosable' interface hence it allows the try-with-resource pattern like shown below which omits the explicit call to disconnect from the bus.
 
-Connection to system daemon:
+Connection via system bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -76,7 +76,7 @@ catch (DBusException e) {
 }
 ```
 
-Connection to user (session) daemon:
+Connection via user (session) bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
