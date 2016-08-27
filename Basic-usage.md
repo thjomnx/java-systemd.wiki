@@ -39,7 +39,7 @@ catch (DBusException e) {
 systemd.disconnect();
 ```
 
-Likewise it is possible to establish a connection via the user (session) bus:
+Similarly it is possible to establish a connection via the user (session) bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
