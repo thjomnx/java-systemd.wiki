@@ -23,3 +23,13 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
 ## Building
 
 [Maven](https://maven.apache.org/) is used as the primary build system.
+
+## Testing
+
+Unit tests are based on [TestNG](http://testng.org/doc/index.html) and [Mockito](http://mockito.org/). Test methods which require a deployed systemd environment are grouped in TestNG group "requireSystemd". There are two TestNG suites available:
+- src/test/resources/suites/auto-systemd.xml (executes all tests)
+- src/test/resources/suites/auto.xml (excludes group "requireSystemd")
+
+## License
+
+LGPL v2 and AFL v2.1 - just like dbus-java.
