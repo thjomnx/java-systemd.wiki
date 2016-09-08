@@ -143,7 +143,7 @@ catch (DBusException e) {
 }
 ```
 
-With the adapter at hand access to properties as well as methods of both the 'Unit and the special type interface (here 'Service') become available. For example the PID of the service can be fetched (if running).
+With the adapter at hand access to properties as well as methods of both the 'Unit' and the special type interface (here 'Service') become available. For example the PID of the service can be fetched (if running).
 
 ```java
 int pid = avahi.getMainPID();
