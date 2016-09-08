@@ -30,6 +30,8 @@ Unit tests are based on [TestNG](http://testng.org/doc/index.html) and [Mockito]
 - src/test/resources/suites/auto-systemd.xml (executes all tests)
 - src/test/resources/suites/auto.xml (excludes group "requireSystemd")
 
+Use "auto.xml" for platform independent build systems.
+
 ## License
 
 LGPL v2 and AFL v2.1 - just like dbus-java.
