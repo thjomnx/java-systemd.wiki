@@ -68,7 +68,7 @@ Connection via system bus:
 import de.thjom.java.systemd.Systemd;
 import org.freedesktop.dbus.exceptions.DBusException;
 
-try (Systemd systemd = Systemd.createAndConnect()) {
+try (Systemd systemd = Systemd.get()) {
     // ...
 }
 catch (DBusException e) {
@@ -83,7 +83,7 @@ import de.thjom.java.systemd.Systemd;
 import org.freedesktop.dbus.DBusConnection;
 import org.freedesktop.dbus.exceptions.DBusException;
 
-try (Systemd systemd = Systemd.createAndConnect(DBusConnection.SESSION)) {
+try (Systemd systemd = Systemd.get(DBusConnection.SESSION)) {
     // ...
 }
 catch (DBusException e) {
