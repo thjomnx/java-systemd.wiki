@@ -18,7 +18,7 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
 
 ## Requirements
 
-[dbus-java](https://www.freedesktop.org/wiki/Software/DBusBindings/) is required for this library to work. At the time of writing there is only one pre-built JAR available on [Maven Central](http://search.maven.org/). Hence you might consider building your own artifact manually for your local repository. A Maven compatible fork which includes JNI-based packaging of the required low-level Unix socket library is available on this account under the name [dbus-java-maven](https://github.com/thjomnx/dbus-java-maven).
+[dbus-java](https://www.freedesktop.org/wiki/Software/DBusBindings/) is required for this library to work. At the time of writing there is only one pre-built JAR available on [Maven Central](http://search.maven.org/). You might consider building your own artifact manually for your local repository. A Maven compatible fork which includes JNI-based packaging of the required low-level Unix socket library is available on this account under the name [dbus-java-maven](https://github.com/thjomnx/dbus-java-maven).
 
 ## Building
 
