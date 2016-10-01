@@ -122,7 +122,7 @@ For more information on how to access properties see the "Properties" section.
 
 ## Unit wrappers
 
-The manager interface can be used to instantiate adapters representing a single systemd unit. Unit adapters provide access to properties and methods of the particular unit interface and its specialized type interface. The following code sets up a connection and instantiates an adapter for the unit "avahi-daemon.service".
+The manager interface can be used to instantiate adapters which represent a single systemd unit. Unit adapters provide access to properties and methods of the particular unit interface and its specialized type interface. The following code sets up a connection and instantiates an adapter for the unit "avahi-daemon.service".
 
 ```java
 import de.thjom.java.systemd.Manager;
