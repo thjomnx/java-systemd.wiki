@@ -27,8 +27,8 @@ This Java library provides access to [systemd](https://www.freedesktop.org/wiki/
 ## Testing
 
 Unit tests are based on [TestNG](http://testng.org/doc/index.html) and [Mockito](http://mockito.org/). Test methods which require a deployed systemd environment are grouped in TestNG group "requireSystemd". There are two TestNG suites available:
-- src/test/resources/suites/auto-systemd.xml (executes all tests)
-- src/test/resources/suites/auto.xml (excludes group "requireSystemd")
+- src/test/resources/suites/**auto-systemd.xml** (executes all tests)
+- src/test/resources/suites/**auto.xml** (excludes group "requireSystemd")
 
 Use "auto.xml" for platform independent build systems.
 
