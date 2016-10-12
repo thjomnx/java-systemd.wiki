@@ -15,7 +15,7 @@ catch (final DBusException e) {
 ```
 
 
-### Example 2: PID of running unit (here 'service')
+### Example 2: PID of running service
 
 ```java
 import de.thjom.java.systemd.Service;
