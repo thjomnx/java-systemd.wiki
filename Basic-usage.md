@@ -29,7 +29,7 @@ finally {
 }
 ```
 
-Calling the constructor method with the Systemd.InstanceType.SYSTEM argument does the same:
+Calling the constructor and disconnect methods with the Systemd.InstanceType.SYSTEM argument do the same:
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -44,7 +44,7 @@ catch (DBusException e) {
 }
 finally {
     try {
-        Systemd.disconnect();
+        Systemd.disconnect(InstanceType.SYSTEM);
     }
     catch (DBusException e) {
         e.printStackTrace();
@@ -52,7 +52,7 @@ finally {
 }
 ```
 
-Similarly it is possible to establish a connection to the user instance. Note that a connection to the user instance must be closed respectively:
+Similarly it is possible to establish a connection to the user instance. Note that a connection to the user instance must be closed respectively via the correct argument (InstanceType.USER):
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -67,7 +67,7 @@ catch (DBusException e) {
 }
 finally {
     try {
-        Systemd.disconnect();
+        Systemd.disconnect(InstanceType.USER);
     }
     catch (DBusException e) {
         e.printStackTrace();
