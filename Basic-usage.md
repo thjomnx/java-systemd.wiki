@@ -96,19 +96,16 @@ finally {
 
 ## Manager interface
 
-Once a connection has been established the particular service manager instance can be loaded by accessing the bus. The following code loads the manager instance via the system bus. There must be an established connection to a bus first otherwise the 'getManager()' method will throw an exception.
+Once a connection has been established the particular service manager instance can be loaded by accessing the bus. The following code loads the manager instance via the system bus. There must be an established connection to the bus otherwise the 'getManager()' method will throw an exception.
 
 ```java
 import de.thjom.java.systemd.Manager;
 import de.thjom.java.systemd.Systemd;
 import org.freedesktop.dbus.exceptions.DBusException;
 
-Systemd systemd = new Systemd();
-Manager manager = null;
-
 try {
-    systemd.connect();
-    manager = systemd.getManager();
+    Systemd systemd = Systemd.get();
+    Manager manager = systemd.getManager();
 }
 catch (DBusException e) {
     // ...
@@ -133,10 +130,8 @@ import de.thjom.java.systemd.Service;
 import de.thjom.java.systemd.Systemd;
 import org.freedesktop.dbus.exceptions.DBusException;
 
-Systemd systemd = new Systemd();
-
 try {
-    systemd.connect();
+    Systemd systemd = Systemd.get();
     Manager manager = systemd.getManager();
 
     Service avahi = manager.getService("avahi-daemon");
