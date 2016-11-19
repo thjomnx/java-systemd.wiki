@@ -2,12 +2,12 @@
 
 When using this library all communication between your application and the systemd service manager is done via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/). systemd manages multiple instances to which you can connect. Normally these are
 
-* the system-wide 'system' instance (the one you talk to when calling 'systemctl' on the console)
-* your session-wide 'user' instance (the one you talk to when calling 'systemctl --user' on the console)
+* the system-wide "system" instance (the one you talk to when calling `systemctl` on the console)
+* your session-wide "user" instance (the one you talk to when calling `systemctl --user` on the console)
 
-Thus at first a connection to either the system or the user instance is required. Both can be achieved via the 'Systemd' class.
+Thus at first a connection to either the system or the user instance is required. Both can be achieved via the `Systemd` class. The class is implemented as a singleton **for each system and user instance** which means that subsequent calls to the particular `get()` methods will return the same instance (this design is a direct consequence of the singleton implementation of the `DBusConnection` class which comes with [dbus-java](https://www.freedesktop.org/wiki/Software/DBusBindings/).
 
-The following code establishes a connection to the system instance and disconnects at the end. An exception of type 'DBusException' is thrown in case the connection can't be established.
+The following code establishes a connection to the system instance and disconnects at the end. An exception of type `DBusException` is thrown in case the connection can't be established.
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -29,7 +29,7 @@ finally {
 }
 ```
 
-Calling the constructor and disconnect methods with the Systemd.InstanceType.SYSTEM argument do the same:
+Calling the constructor and the `disconnect()` method with the `Systemd.InstanceType.SYSTEM` argument do the same:
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -52,7 +52,7 @@ finally {
 }
 ```
 
-Similarly it is possible to establish a connection to the user instance. Note that a connection to the user instance must be closed respectively via the correct argument (InstanceType.USER):
+Similarly it is possible to establish a connection to the user instance. Note that a connection to the user instance must be closed respectively via the correct argument, here `Systemd.InstanceType.USER`:
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -75,7 +75,7 @@ finally {
 }
 ```
 
-For convenience the 'Systemd' class provides an exception-less method to disconnect all process-wide instances from the bus:
+For convenience the `Systemd` class provides an exception-less method to disconnect all process-wide instances from the bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
@@ -96,7 +96,7 @@ finally {
 
 ## Manager interface
 
-Once a connection has been established the particular service manager instance can be loaded by accessing the bus. The following code loads the manager instance via the system bus. There must be an established connection to the bus otherwise the 'getManager()' method will throw an exception.
+Once a connection has been established the particular service manager instance can be loaded by accessing the bus. The following code loads the manager instance via the system bus. There must be an established connection to the bus otherwise the `getManager()` method will throw an exception.
 
 ```java
 import de.thjom.java.systemd.Manager;
@@ -112,7 +112,7 @@ catch (DBusException e) {
 }
 ```
 
-With the manager instance at hand access to properties as well as methods of the 'Manager' interface become available. For example the platform architecture can be fetched.
+With the manager instance at hand access to properties as well as methods of the "Manager" interface become available. For example the platform architecture can be fetched.
 
 ```java
 String arch = manager.getArchitecture();
@@ -141,7 +141,7 @@ catch (DBusException e) {
 }
 ```
 
-With the adapter at hand access to properties as well as methods of both the 'Unit' and the special type interface (here 'Service') become available. For example the PID of the service can be fetched (if running).
+With the adapter at hand access to properties as well as methods of both the "Unit" and the special type interface (here "Service") become available. For example the PID of the service can be fetched (if running).
 
 ```java
 int pid = avahi.getMainPID();
