@@ -1,93 +1,96 @@
 ## Bus connectivity
 
-When using this library all communication between your application and the systemd service manager is done via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/). Thus at first a connection via either the system or the user (session) bus is required. Both can be achieved via the 'Systemd' class.
+When using this library all communication between your application and the systemd service manager is done via [D-Bus](https://www.freedesktop.org/wiki/Software/dbus/). systemd manages multiple instances to which you can connect. Normally these are
 
-The following code establishes a connection via the system bus and disconnects at the end. An exception of type 'DBusException' is thrown in case the connection can't be established.
+* the system-wide 'system' instance (the one you talk to when calling 'systemctl' on the console)
+* your session-wide 'user' instance (the one you talk to when calling 'systemctl --user' on the console)
+
+Thus at first a connection to either the system or the user instance is required. Both can be achieved via the 'Systemd' class.
+
+The following code establishes a connection to the system instance and disconnects at the end. An exception of type 'DBusException' is thrown in case the connection can't be established.
 
 ```java
 import de.thjom.java.systemd.Systemd;
 import org.freedesktop.dbus.exceptions.DBusException;
-
-Systemd systemd = new Systemd();
 
 try {
-    systemd.connect();
+    Systemd systemd = Systemd.get();
 }
 catch (DBusException e) {
     // ...
 }
-
-systemd.disconnect();
+finally {
+    try {
+        Systemd.disconnect();
+    }
+    catch (DBusException e) {
+        e.printStackTrace();
+    }
+}
 ```
 
-Calling the constructor method with the DBusConnection.SYSTEM argument does the same:
+Calling the constructor method with the Systemd.InstanceType.SYSTEM argument does the same:
 
 ```java
 import de.thjom.java.systemd.Systemd;
-import org.freedesktop.dbus.DBusConnection;
+import de.thjom.java.systemd.Systemd.InstanceType;
 import org.freedesktop.dbus.exceptions.DBusException;
-
-Systemd systemd = new Systemd(DBusConnection.SYSTEM);
 
 try {
-    systemd.connect();
+    Systemd systemd = Systemd.get(InstanceType.SYSTEM);
 }
 catch (DBusException e) {
     // ...
 }
-
-systemd.disconnect();
+finally {
+    try {
+        Systemd.disconnect();
+    }
+    catch (DBusException e) {
+        e.printStackTrace();
+    }
+}
 ```
 
-Similarly it is possible to establish a connection via the user (session) bus:
+Similarly it is possible to establish a connection to the user instance. Note that a connection to the user instance must be closed respectively:
 
 ```java
 import de.thjom.java.systemd.Systemd;
-import org.freedesktop.dbus.DBusConnection;
+import de.thjom.java.systemd.Systemd.InstanceType;
 import org.freedesktop.dbus.exceptions.DBusException;
-
-Systemd systemd = new Systemd(DBusConnection.SESSION);
 
 try {
-    systemd.connect();
+    Systemd systemd = Systemd.get(InstanceType.USER);
 }
 catch (DBusException e) {
     // ...
 }
-
-systemd.disconnect();
-```
-
-### try-with-resource variant
-
-The 'Systemd' class implements the 'AutoClosable' interface hence it allows the try-with-resource pattern like shown below which omits the explicit call to disconnect from the bus.
-
-Connection via system bus:
-
-```java
-import de.thjom.java.systemd.Systemd;
-import org.freedesktop.dbus.exceptions.DBusException;
-
-try (Systemd systemd = Systemd.get()) {
-    // ...
-}
-catch (DBusException e) {
-    // ...
+finally {
+    try {
+        Systemd.disconnect();
+    }
+    catch (DBusException e) {
+        e.printStackTrace();
+    }
 }
 ```
 
-Connection via user (session) bus:
+For convenience the 'Systemd' class provides an exception-less method to disconnect all process-wide instances from the bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
-import org.freedesktop.dbus.DBusConnection;
+import de.thjom.java.systemd.Systemd.InstanceType;
 import org.freedesktop.dbus.exceptions.DBusException;
 
-try (Systemd systemd = Systemd.get(DBusConnection.SESSION)) {
-    // ...
+try {
+    Systemd.get();
+    Systemd.get(InstanceType.USER);
 }
 catch (DBusException e) {
     // ...
+}
+finally {
+    Systemd.disconnectAll();
 }
 ```
 
