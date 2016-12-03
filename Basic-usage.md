@@ -11,6 +11,7 @@ The following code establishes a connection to the system instance and disconnec
 
 ```java
 import de.thjom.java.systemd.Systemd;
+
 import org.freedesktop.dbus.exceptions.DBusException;
 
 try {
@@ -34,6 +35,7 @@ Calling the constructor and the `disconnect()` method with the `Systemd.Instance
 ```java
 import de.thjom.java.systemd.Systemd;
 import de.thjom.java.systemd.Systemd.InstanceType;
+
 import org.freedesktop.dbus.exceptions.DBusException;
 
 try {
@@ -57,6 +59,7 @@ Similarly it is possible to establish a connection to the user instance. Note th
 ```java
 import de.thjom.java.systemd.Systemd;
 import de.thjom.java.systemd.Systemd.InstanceType;
+
 import org.freedesktop.dbus.exceptions.DBusException;
 
 try {
@@ -80,6 +83,7 @@ For convenience the `Systemd` class provides an exception-less method to disconn
 ```java
 import de.thjom.java.systemd.Systemd;
 import de.thjom.java.systemd.Systemd.InstanceType;
+
 import org.freedesktop.dbus.exceptions.DBusException;
 
 try {
@@ -101,6 +105,7 @@ Once a connection has been established the particular service manager instance c
 ```java
 import de.thjom.java.systemd.Manager;
 import de.thjom.java.systemd.Systemd;
+
 import org.freedesktop.dbus.exceptions.DBusException;
 
 try {
@@ -128,6 +133,7 @@ The manager interface can be used to instantiate adapters which each represent a
 import de.thjom.java.systemd.Manager;
 import de.thjom.java.systemd.Service;
 import de.thjom.java.systemd.Systemd;
+
 import org.freedesktop.dbus.exceptions.DBusException;
 
 try {
