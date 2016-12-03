@@ -5,7 +5,7 @@ An instance of type `de.thjom.java.systemd.tools.UnitNameMonitor` is able to mon
 
 The class is capable of getting notified by the systemd manager about changes on unit deployment. Calling the `attach()` method will activate this feature, calling the `detach()` method will deactivate it. Without attaching the monitor to the managers notification signals the monitor won't be updated automatically. In that case manual refreshing is required which can be done via the `refresh()` method.
 
-The following code listing configures a basic unit monitor which monitors the systemd units "avahi-daemon.service" and "polkit.service". The first one is configured via its full name, the second one is added directly by using the manager.
+The following code listing configures a basic unit monitor which monitors the systemd units "avahi-daemon.service" and "polkit.service". The first one is configured via its full name and the second one is added directly by using the manager, which means it must be known to the **system** daemon at that time.
 
 ```java
 import de.thjom.java.systemd.Manager;
@@ -33,7 +33,7 @@ An instance of type `de.thjom.java.systemd.tools.UnitTypeMonitor` is able to mon
 
 The class is capable of getting notified by the systemd manager about changes on unit deployment. Calling the `attach()` method will activate this feature, calling the `detach()` method will deactivate it. Without attaching the monitor to the managers notification signals the monitor won't be updated automatically. In that case manual refreshing is required which can be done via the `refresh()` method.
 
-The following code listing configures a basic unit monitor which monitors all systemd units of types "service" and "mount" which are currently deployed and known to the **system** daemon. The first type is added via the constructor, the second is added by using the dedicated method.
+The following code listing configures a basic unit monitor which monitors all systemd units of types "service" and "mount" which are currently deployed and known to the **system** daemon. The first type is added via the constructor and the second is added by using the dedicated method.
 
 ```java
 import de.thjom.java.systemd.Manager;
