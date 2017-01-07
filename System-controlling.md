@@ -8,7 +8,7 @@ Controlling is also possible through D-Bus. Therefore the manager interface prov
 ### Security
 Some methods require higher privileges. For example the restart of a **system** unit requires root privileges. When working on the command line as a non-privileged user a command like `systemctl restart <unit>` would be invoked by using some privilege escalation framework (like `sudo` or similar) along a proper set of configuration for privilege escalation. For the invokation of protected commands via D-Bus the use of [polkit](https://www.freedesktop.org/wiki/Software/polkit/) is required.
 
-Below is an example file which grants starting, stopping and restarting of a systemd unit for everyone.
+Below is an example file `/etc/polkit-1/rules.d/60-example.rules` which grants starting, stopping and restarting of a systemd unit for everyone.
 
 ```javascript
 polkit.addRule(function(action, subject) {
