@@ -55,3 +55,10 @@ catch (DBusException e) {
     // ...
 }
 ```
+
+For monitoring of **all** available unit types use the `MonitoredType.values()` method like shown below.
+
+```java
+UnitTypeMonitor unitMonitor = new UnitTypeMonitor(manager);
+unitMonitor.addMonitoredTypes(MonitoredType.values());
+```
