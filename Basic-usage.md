@@ -21,12 +21,7 @@ catch (DBusException e) {
     // ...
 }
 finally {
-    try {
-        Systemd.disconnect();
-    }
-    catch (DBusException e) {
-        e.printStackTrace();
-    }
+    Systemd.disconnect();
 }
 ```
 
@@ -45,12 +40,7 @@ catch (DBusException e) {
     // ...
 }
 finally {
-    try {
-        Systemd.disconnect(InstanceType.SYSTEM);
-    }
-    catch (DBusException e) {
-        e.printStackTrace();
-    }
+    Systemd.disconnect(InstanceType.SYSTEM);
 }
 ```
 
@@ -69,16 +59,11 @@ catch (DBusException e) {
     // ...
 }
 finally {
-    try {
-        Systemd.disconnect(InstanceType.USER);
-    }
-    catch (DBusException e) {
-        e.printStackTrace();
-    }
+    Systemd.disconnect(InstanceType.USER);
 }
 ```
 
-For convenience the `Systemd` class provides an exception-less method to disconnect all process-wide instances from the bus:
+For convenience the `Systemd` class provides a method to disconnect all process-wide instances from the bus:
 
 ```java
 import de.thjom.java.systemd.Systemd;
