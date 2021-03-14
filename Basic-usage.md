@@ -5,7 +5,7 @@ When using this library all communication between your application and the syste
 * the system-wide "system" instance (the one you talk to when calling `systemctl` on the console)
 * your session-wide "user" instance (the one you talk to when calling `systemctl --user` on the console)
 
-Thus at first a connection to either the system or the user instance is required. Both can be achieved via the `Systemd` class. The class is implemented as a singleton **for each system and user instance** which means that subsequent calls to the particular `get()` methods will return the same instance. This design is a direct consequence of the singleton implementation of the `DBusConnection` class which comes with [dbus-java](https://www.freedesktop.org/wiki/Software/DBusBindings/).
+Thus at first a connection to either the system or the user instance is required. Both can be achieved via the `Systemd` class. The class is implemented as a singleton **for each system and user instance** which means that subsequent calls to the particular `get()` methods will return the same instance. This design is a direct consequence of the singleton implementation of the `DBusConnection` class which comes with [dbus-java](https://github.com/hypfvieh/dbus-java).
 
 The following code establishes a connection to the system instance and disconnects at the end. An exception of type `DBusException` is thrown in case the connection can't be established.
 
