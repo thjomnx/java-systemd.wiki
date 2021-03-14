@@ -34,4 +34,4 @@ Use "auto.xml" for platform independent build systems.
 
 ## License
 
-LGPL v2 and AFL v2.1 - just like [dbus-java](https://www.freedesktop.org/wiki/Software/DBusBindings/).
+LGPL v2 and AFL v3.0.
